@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://csnkwcgh74wtw"]
+
+[ext_resource type="Script" uid="uid://cmdobe1mb6g" path="res://states/StateMachine.cs" id="1_1vja8"]
+[ext_resource type="Script" uid="uid://duv3mlp3bnmwp" path="res://states/Chase.cs" id="2_iwav8"]
+[ext_resource type="Script" uid="uid://cmk5b4qqhwbq1" path="res://states/Patrol.cs" id="3_1i2q2"]
+[ext_resource type="Script" uid="uid://b8j87i5yq63uc" path="res://states/Retreat.cs" id="4_ly5gv"]
+[ext_resource type="Script" uid="uid://5vsuv6man1qp" path="res://states/Recover.cs" id="5_82o86"]
+[ext_resource type="Script" uid="uid://ba0nssqxek81y" path="res://states/Single.cs" id="6_1gqeq"]
+[ext_resource type="Script" uid="uid://bduyj4ko0lysi" path="res://states/Attack.cs" id="7_iwav8"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4kxuq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mti6b"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=699181091 groups=["Enemy"]]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1405057313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13219357, 0.23047042, 0.2527367)
+
+[node name="Marker3D" type="Marker3D" parent="Node3D" unique_id=456859312]
+
+[node name="Marker3D2" type="Marker3D" parent="Node3D" unique_id=162239864]
+
+[node name="Marker3D3" type="Marker3D" parent="Node3D" unique_id=1411099448]
+
+[node name="Marker3D4" type="Marker3D" parent="Node3D" unique_id=614893165]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=224929191]
+mesh = SubResource("CapsuleMesh_4kxuq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1759139214]
+shape = SubResource("CapsuleShape3D_mti6b")
+
+[node name="StateMachine" type="Node" parent="." unique_id=556845293]
+script = ExtResource("1_1vja8")
+metadata/_custom_type_script = "uid://cmdobe1mb6g"
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=1568470322]
+script = ExtResource("2_iwav8")
+metadata/_custom_type_script = "uid://duv3mlp3bnmwp"
+
+[node name="Patrol" type="Node" parent="StateMachine" unique_id=1589437464]
+script = ExtResource("3_1i2q2")
+metadata/_custom_type_script = "uid://cmk5b4qqhwbq1"
+
+[node name="Retreat" type="Node" parent="StateMachine" unique_id=868746298]
+script = ExtResource("4_ly5gv")
+metadata/_custom_type_script = "uid://b8j87i5yq63uc"
+
+[node name="Recover" type="Node" parent="StateMachine" unique_id=916124375]
+script = ExtResource("5_82o86")
+metadata/_custom_type_script = "uid://5vsuv6man1qp"
+
+[node name="Single" type="Node" parent="StateMachine" unique_id=1302170001]
+script = ExtResource("6_1gqeq")
+metadata/_custom_type_script = "uid://ba0nssqxek81y"
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=2141069427]
+script = ExtResource("7_iwav8")
+metadata/_custom_type_script = "uid://bduyj4ko0lysi"

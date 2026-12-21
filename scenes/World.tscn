@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cec0wky2celyw"]
+
+[ext_resource type="PackedScene" uid="uid://bey4b5ijflm5m" path="res://resources/empty_apartment.glb" id="1_kqs1s"]
+[ext_resource type="PackedScene" uid="uid://csnkwcgh74wtw" path="res://scenes/Enemy.tscn" id="2_32lhk"]
+
+[node name="World" type="Node3D" unique_id=738744667]
+
+[node name="Sketchfab_Scene" parent="." unique_id=143667009 instance=ExtResource("1_kqs1s")]
+
+[node name="Enemy" parent="." unique_id=643926769 instance=ExtResource("2_32lhk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8006363, 0, 1.0714252)
+
+[node name="Marker3D" parent="Enemy/Node3D" parent_id_path=PackedInt32Array(643926769, 1405057313) index="0" unique_id=456859312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28906965, 0, 3.3004165)
+
+[node name="Marker3D2" parent="Enemy/Node3D" parent_id_path=PackedInt32Array(643926769, 1405057313) index="1" unique_id=162239864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4472008, 0, -3.24937)
+
+[node name="Marker3D3" parent="Enemy/Node3D" parent_id_path=PackedInt32Array(643926769, 1405057313) index="2" unique_id=1411099448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.301156, 0, -0.051303864)
+
+[node name="Marker3D4" parent="Enemy/Node3D" parent_id_path=PackedInt32Array(643926769, 1405057313) index="3" unique_id=614893165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7521138, 0, -0.20515764)
+
+[editable path="Enemy"]
