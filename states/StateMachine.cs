@@ -18,17 +18,23 @@ public partial class StateMachine : Node
             if (s is State state) state.Init(_enemy, this);
         }
 
-		State start = GetNode<State>(startState);
         ChangeState(startState);
     }
 
-    private void ChangeState(string path)
+    public override void _PhysicsProcess(double delta)
+    {
+        // Обновляем текущее состояние
+        if (CurrentState != null) CurrentState.Process(delta);
+    }
+
+
+    public void ChangeState(string path)
     {
         State newState = GetNode<State>(path);
         Change(newState);
     }
 
-    private void Change(State state)
+    public void Change(State state)
     {
         if (state == null || state == CurrentState) return;
 

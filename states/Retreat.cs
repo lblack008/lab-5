@@ -1,16 +1,40 @@
 using Godot;
 using System;
 
-[GlobalClass]
-public partial class Retreat : Node
+public partial class Retreat : State
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+	private float attackTimer;
+    public override void Enter()
+    {
+        GD.Print("Enter Retreat State");
+    }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+    public override void Exit()
+    {
+		_enemy.Stop();
+        GD.Print("Exit Retreat State");
+    }
+
+    public override void Process(double delta)
 	{
+		Node3D target = _enemy.Target;
+
+		if (target == null)
+		{
+			_stateMachine.ChangeState("Recover");
+			return;
+		}
+
+		float dist = _enemy.GlobalPosition.DistanceTo(target.GlobalPosition);
+		if (dist >= _enemy.RetreatDist)
+		{
+			_stateMachine.ChangeState("Recover");
+			return;
+		}
+		
+		Vector3 Direction = _enemy.GlobalPosition - target.GlobalPosition;
+		Direction.Y = 0;
+
+		_enemy.Move(Direction, _enemy.RetreatSpeed);
 	}
 }

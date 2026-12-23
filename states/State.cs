@@ -15,5 +15,5 @@ public abstract partial class State : Node
 
 	public virtual void Enter() {}
 	public abstract void Process(double delta);
-	public void Exit() {}
+	public virtual void Exit() {}
 }

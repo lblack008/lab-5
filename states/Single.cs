@@ -1,16 +1,27 @@
 using Godot;
 using System;
 
-[GlobalClass]
-public partial class Single : Node
+public partial class Single : State
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
+	public override void Enter()
 	{
+		GD.Print("Enter Single State");
+		_enemy.Stop();
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+	public override void Exit()
 	{
+		GD.Print("Exit Single State");
 	}
+
+    public override void Process(double delta)
+    {
+        if (_enemy.VComponent.CanDamage())
+		{
+			_stateMachine.ChangeState("Chase");
+			return;
+		}
+
+		if (_enemy.GetPatrolPoints().Count > 0) _stateMachine.ChangeState("Patrol");
+    }
 }

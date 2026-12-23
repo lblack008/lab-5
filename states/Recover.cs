@@ -1,16 +1,33 @@
 using Godot;
 using System;
 
-[GlobalClass]
-public partial class Recover : Node
+public partial class Recover : State
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+	public override void Enter()
+    {
+        GD.Print("Enter Recover State");
+		_enemy.Stop();
+    }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    public override void Exit()
+    {
+        GD.Print("Exit Recover State");
+    }
+
+    public override void Process(double delta)
+    {
+        _enemy.HComponent.Heal(_enemy.RecoverySpeed * (float)delta);
+
+		if (_enemy.HComponent.IsFullHealth())
+		{
+			if (_enemy.VComponent.CanDamage())
+			{
+				_stateMachine.ChangeState("Chase");
+			} else
+			{
+				_stateMachine.ChangeState("Patrol");
+			}
+		}
+    }
+
 }

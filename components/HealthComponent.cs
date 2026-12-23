@@ -17,12 +17,14 @@ public partial class HealthComponent : Node
 	{
 		CurrentHealth -= damage;
 		CurrentHealth = Math.Max(0f, CurrentHealth);
+		GD.Print(GetParent().Name + "health: " + CurrentHealth);
 	}
 
-	public void Recover(float h)
+	public void Heal(float h)
 	{
 		CurrentHealth += h;
 		CurrentHealth = Math.Min(maxHealth, CurrentHealth);
+		GD.Print(GetParent().Name + "health: " + CurrentHealth);
 	}
 
 	public bool IslowHealth(float h)

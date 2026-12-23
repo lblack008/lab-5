@@ -1,3 +1,29 @@
 [gd_scene format=3 uid="uid://qtishrgq62fb"]
 
-[node name="Player" type="Node3D" unique_id=2025506896 groups=["Player"]]
+[ext_resource type="Script" uid="uid://co55wu7s0ykqt" path="res://components/HealthComponent.cs" id="1_p0vlq"]
+[ext_resource type="Script" uid="uid://d2x1mgbxnq7" path="res://scripts/Player.cs" id="1_v6fml"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3li8b"]
+albedo_color = Color(0, 0.40784314, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_v6fml"]
+material = SubResource("StandardMaterial3D_3li8b")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mdl7e"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1646502727 groups=["Player"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_v6fml")
+Speed = 6.0
+metadata/_custom_type_script = "uid://d2x1mgbxnq7"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1053457615]
+mesh = SubResource("CapsuleMesh_v6fml")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1861409230]
+shape = SubResource("CapsuleShape3D_mdl7e")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2022394221]
+script = ExtResource("1_p0vlq")
+metadata/_custom_type_script = "uid://co55wu7s0ykqt"

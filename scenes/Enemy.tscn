@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://csnkwcgh74wtw"]
 
+[ext_resource type="Script" uid="uid://xko6vr4u1fnr" path="res://scripts/Enemy.cs" id="1_1i2q2"]
 [ext_resource type="Script" uid="uid://cmdobe1mb6g" path="res://states/StateMachine.cs" id="1_1vja8"]
 [ext_resource type="Script" uid="uid://duv3mlp3bnmwp" path="res://states/Chase.cs" id="2_iwav8"]
 [ext_resource type="Script" uid="uid://cmk5b4qqhwbq1" path="res://states/Patrol.cs" id="3_1i2q2"]
@@ -7,23 +8,24 @@
 [ext_resource type="Script" uid="uid://5vsuv6man1qp" path="res://states/Recover.cs" id="5_82o86"]
 [ext_resource type="Script" uid="uid://ba0nssqxek81y" path="res://states/Single.cs" id="6_1gqeq"]
 [ext_resource type="Script" uid="uid://bduyj4ko0lysi" path="res://states/Attack.cs" id="7_iwav8"]
+[ext_resource type="Script" uid="uid://co55wu7s0ykqt" path="res://components/HealthComponent.cs" id="9_82o86"]
+[ext_resource type="Script" uid="uid://b44pg8lxs6ho6" path="res://components/VisibilityComponent.cs" id="10_1gqeq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ly5gv"]
+albedo_color = Color(1, 0.0627451, 0.2, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4kxuq"]
+material = SubResource("StandardMaterial3D_ly5gv")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mti6b"]
 
-[node name="Enemy" type="CharacterBody3D" unique_id=699181091 groups=["Enemy"]]
-
-[node name="Node3D" type="Node3D" parent="." unique_id=1405057313]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13219357, 0.23047042, 0.2527367)
-
-[node name="Marker3D" type="Marker3D" parent="Node3D" unique_id=456859312]
-
-[node name="Marker3D2" type="Marker3D" parent="Node3D" unique_id=162239864]
-
-[node name="Marker3D3" type="Marker3D" parent="Node3D" unique_id=1411099448]
-
-[node name="Marker3D4" type="Marker3D" parent="Node3D" unique_id=614893165]
+[node name="Enemy" type="CharacterBody3D" unique_id=1109061763 groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_1i2q2")
+RetreatSpeed = 7.0
+RetreatDist = 7.0
+metadata/_custom_type_script = "uid://xko6vr4u1fnr"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=224929191]
 mesh = SubResource("CapsuleMesh_4kxuq")
@@ -58,3 +60,26 @@ metadata/_custom_type_script = "uid://ba0nssqxek81y"
 [node name="Attack" type="Node" parent="StateMachine" unique_id=2141069427]
 script = ExtResource("7_iwav8")
 metadata/_custom_type_script = "uid://bduyj4ko0lysi"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1576991718]
+script = ExtResource("9_82o86")
+metadata/_custom_type_script = "uid://co55wu7s0ykqt"
+
+[node name="VisibilityComponent" type="Node" parent="." unique_id=2081983613]
+script = ExtResource("10_1gqeq")
+metadata/_custom_type_script = "uid://b44pg8lxs6ho6"
+
+[node name="PatrolPoints" type="Node3D" parent="." unique_id=722662847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13219357, 0.23047042, 0.2527367)
+
+[node name="Marker3D" type="Marker3D" parent="PatrolPoints" unique_id=1663972794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2281227, 0, -5.9171286)
+
+[node name="Marker3D2" type="Marker3D" parent="PatrolPoints" unique_id=1541290730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.594399, 0, -5.134572)
+
+[node name="Marker3D3" type="Marker3D" parent="PatrolPoints" unique_id=1728960336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2987447, -1.6359525, 4.3048167)
+
+[node name="Marker3D4" type="Marker3D" parent="PatrolPoints" unique_id=951119627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9954318, 2.3841858e-07, 1.4144965)
