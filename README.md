@@ -159,4 +159,4 @@
 5. Запустить проект.
 
 ## 6. UML-диаграмма
-![UML-диаграмма](res://resources/lab-5.svg)
+![UML-диаграмма](resources/lab-5.svg)
